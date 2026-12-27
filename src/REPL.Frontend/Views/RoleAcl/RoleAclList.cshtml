@@ -1,0 +1,191 @@
+﻿@using FrontendMqttnet.ViewModels
+@model List<FrontendMqttnet.ViewModels.RoleAclResponse>
+
+@{
+    ViewData["Title"] = "Role ACL List";
+}
+
+<link rel="stylesheet"
+      href="~/css/RoleAclList.css"
+      asp-append-version="true" />
+
+<div class="role-acl-list-page">
+
+    <h2>Role ACL List</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+
+    <!-- Select Role -->
+
+    <div class="role-selection-card">
+
+        <form asp-controller="RoleAcl"
+              asp-action="RoleAclList"
+              method="get">
+
+            <div class="role-select-group">
+
+                <label class="form-label">
+                    Select Role
+                </label>
+
+                <select name="roleId"
+                        class="role-select"
+                        onchange="this.form.submit()">
+
+                    <option value="">
+                        Select Role
+                    </option>
+
+                    @if (ViewBag.Roles != null)
+                    {
+                        foreach (var role in ViewBag.Roles)
+                        {
+                            <option value="@role.Id"
+                                    selected="@(ViewBag.RoleId != null &&
+                                                                               ViewBag.RoleId == role.Id)">
+                                @role.Name
+                            </option>
+                        }
+                    }
+
+                </select>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Add ACL -->
+    @if (ViewBag.RoleId != null)
+    {
+        <div class="add-acl-container">
+
+            <a asp-controller="RoleAcl"
+               asp-action="AddRoleAcl"
+               asp-route-roleId="@ViewBag.RoleId"
+               class="add-acl-btn">
+                Add ACL
+            </a>
+
+        </div>
+    }
+
+
+    <!-- ACL Table -->
+
+    <div class="acl-table-card">
+
+        <div class="acl-table-wrapper">
+
+            <table class="acl-table">
+
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Access</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var acl in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="topic-value">
+                                        @acl.Topic
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="access-badge">
+                                        @acl.Access
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="acl-actions">
+
+                                        <!-- EDIT -->
+
+                                        <a asp-controller="RoleAcl"
+                                           asp-action="EditRoleAcl"
+                                           asp-route-aclId="@acl.Id"
+                                           asp-route-roleId="@acl.RoleId"
+                                           class="edit-acl-btn">
+                                            Edit
+                                        </a>
+
+
+                                        <!-- DELETE -->
+
+                                        <form asp-controller="RoleAcl"
+                                              asp-action="DeleteRoleAcl"
+                                              method="post"
+                                              class="delete-acl-form">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@acl.Id" />
+
+                                            <input type="hidden"
+                                                   name="roleId"
+                                                   value="@acl.RoleId" />
+
+                                            <button type="submit"
+                                                    class="delete-acl-btn"
+                                                    onclick="return confirm('Are you sure you want to delete this ACL?');">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else if (ViewBag.RoleId != null)
+                    {
+                        <tr>
+                            <td colspan="3"
+                                class="no-acl-message">
+                                No ACLs found for this role.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

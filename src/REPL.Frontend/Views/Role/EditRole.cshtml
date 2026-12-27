@@ -1,0 +1,75 @@
+﻿@model FrontendMqttnet.ViewModels.UpdateRoleViewModel
+
+@{
+	ViewData["Title"] = "Edit Role";
+}
+
+<link rel="stylesheet"
+	  href="~/css/EditRole.css"
+	  asp-append-version="true" />
+
+<div class="role-form-page">
+
+	<div class="role-form-container">
+
+		<h2>Edit Role</h2>
+
+		<form asp-controller="Role"
+			  asp-action="EditRole"
+			  method="post">
+
+			@Html.AntiForgeryToken()
+
+			<input type="hidden"
+				   asp-for="RoleId" />
+
+			<div class="role-form-group">
+				<label asp-for="Name">
+					Role Name
+				</label>
+
+				<input asp-for="Name"
+					   class="form-control role-input" />
+
+				<span asp-validation-for="Name"
+					  class="text-danger role-validation">
+				</span>
+			</div>
+
+			<div class="role-form-group">
+				<label asp-for="Description">
+					Description
+				</label>
+
+				<textarea asp-for="Description"
+						  class="form-control role-input role-textarea"
+						  rows="4">
+                </textarea>
+
+				<span asp-validation-for="Description"
+					  class="text-danger role-validation">
+				</span>
+			</div>
+
+			<div class="role-form-actions">
+
+				<button type="submit"
+						class="update-role-btn">
+					Update Role
+				</button>
+
+				<a asp-controller="Role"
+				   asp-action="RoleList"
+				   class="cancel-role-btn">
+					Cancel
+				</a>
+
+			</div>
+		</form>
+	</div>
+
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

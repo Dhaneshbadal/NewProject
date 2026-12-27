@@ -1,0 +1,239 @@
+﻿/* ================================
+   Edit Role Page
+================================ */
+.role-form-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 10px 0 30px;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* ================================
+   Form Container
+================================ */
+
+.role-form-container {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(30, 55, 90, 0.07);
+}
+
+
+    /* ================================
+   Heading
+================================ */
+
+    .role-form-container h2 {
+        margin: 0 0 28px;
+        color: #172b4d;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+
+/* ================================
+   Form Group
+================================ */
+
+.role-form-group {
+    margin-bottom: 22px;
+}
+
+    .role-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #344054;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+/* ================================
+   Input
+================================ */
+
+.role-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    background: #ffffff;
+    border: 1px solid #d0d9e5;
+    border-radius: 8px;
+    color: #172b4d;
+    font-size: 14px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .role-input:focus {
+        border-color: #0868d8;
+        box-shadow: 0 0 0 3px rgba(8, 104, 216, 0.10);
+        outline: none;
+    }
+
+
+/* ================================
+   Textarea
+================================ */
+
+.role-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* ================================
+   Validation
+================================ */
+
+.role-validation {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+
+/* ================================
+   Form Actions
+================================ */
+
+.role-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+
+/* ================================
+   Update Button
+================================ */
+
+.update-role-btn {
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid #0868d8;
+    border-radius: 8px;
+    background: #0868d8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .update-role-btn:hover {
+        background: #0759bd;
+        border-color: #0759bd;
+        transform: translateY(-1px);
+    }
+
+
+/* ================================
+   Cancel Button
+================================ */
+
+.cancel-role-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid #d0d9e5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475467;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .cancel-role-btn:hover {
+        background: #f5f8fc;
+        border-color: #b8c4d3;
+        color: #172b4d;
+        text-decoration: none;
+    }
+
+
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+
+    .role-form-page {
+        padding: 5px 0 25px;
+    }
+
+    .role-form-container {
+        padding: 26px;
+        border-radius: 12px;
+    }
+
+        .role-form-container h2 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+}
+
+
+/* ================================
+   Mobile
+================================ */
+
+@media (max-width: 576px) {
+
+    .role-form-container {
+        padding: 22px 18px;
+        border-radius: 10px;
+    }
+
+        .role-form-container h2 {
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+    .role-form-group {
+        margin-bottom: 19px;
+    }
+
+    .role-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 24px;
+    }
+
+    .update-role-btn,
+    .cancel-role-btn {
+        width: 100%;
+    }
+}
+
+
+/* ================================
+   Small Mobile
+================================ */
+
+@media (max-width: 380px) {
+
+    .role-form-container {
+        padding: 20px 15px;
+    }
+    
+    .role-input {
+        font-size: 13px;
+    }
+
+    .role-form-container h2 {
+        font-size: 21px;
+    }
+}

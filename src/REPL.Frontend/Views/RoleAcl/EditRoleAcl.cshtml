@@ -1,0 +1,107 @@
+﻿@using FrontendMqttnet.ViewModels
+
+@model FrontendMqttnet.ViewModels.EditRoleAclViewModel
+
+@{
+    ViewData["Title"] = "Edit Role ACL";
+}
+
+<link rel="stylesheet"
+      href="~/css/EditRoleAcl.css"
+      asp-append-version="true" />
+
+<div class="edit-role-acl-page">
+
+    <div class="edit-role-acl-container">
+
+        <h2>Edit Role ACL</h2>
+
+        <form asp-controller="RoleAcl"
+              asp-action="EditRoleAcl"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   asp-for="Id" />
+
+            <div class="acl-form-group">
+                <label asp-for="RoleId"
+                       class="form-label">
+                    Role
+                </label>
+
+                <select asp-for="RoleId"
+                        class="form-select acl-form-control">
+
+                    @if (ViewBag.Roles != null)
+                    {
+                        foreach (var role in ViewBag.Roles)
+                        {
+                            <option value="@role.Id">
+                                @role.Name
+                            </option>
+                        }
+                    }
+
+                </select>
+            </div>
+
+
+            <div class="acl-form-group">
+                <label asp-for="Topic"
+                       class="form-label">
+                    Topic
+                </label>
+
+                <input asp-for="Topic"
+                       class="form-control acl-form-control" />
+
+                <span asp-validation-for="Topic"
+                      class="text-danger acl-validation">
+                </span>
+            </div>
+
+
+            <div class="acl-form-group">
+                <label asp-for="Access"
+                       class="form-label">
+                    Access
+                </label>
+
+                <select asp-for="Access"
+                        asp-items="Html.GetEnumSelectList<MqttAclAccess>()"
+                        class="form-select acl-form-control">
+                </select>
+
+                <span asp-validation-for="Access"
+                      class="text-danger acl-validation">
+                </span>
+            </div>
+
+
+            <div class="acl-form-actions">
+
+                <button type="submit"
+                        class="update-acl-btn">
+                    Update
+                </button>
+
+                <a asp-controller="RoleAcl"
+                   asp-action="RoleAclList"
+                   asp-route-roleId="@Model.RoleId"
+                   class="cancel-acl-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

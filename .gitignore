@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+# Environment / secrets
+.env
+appsettings.Development.json*
+
+# SSL certs
+gen-certs.sh
+Certificates/
+Migrations/
+AppDbContextModelSnapshot.cs
+
+publish/
+*.zip
+*.tar*
+*.sql

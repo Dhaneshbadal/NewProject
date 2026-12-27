@@ -1,0 +1,20 @@
+﻿@model string
+
+<div class="username-input-group">
+
+    <span class="input-icon">👤</span>
+
+    <span id="usernamePrefix"
+          class="username-prefix">
+        @ViewData["UsernamePrefix"]
+    </span>
+
+    <input type="text"
+           name="Username"
+           id="Username"
+           value="@Model"
+           class="username-text-input"
+           placeholder="Enter username"
+           autocomplete="username" />
+
+</div>

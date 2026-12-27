@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - FrontendMqttnet
+    </title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/layout.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/FrontendMqttnet.styles.css"
+          asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- =========================
+             SIDEBAR
+             ========================= -->
+
+        <aside class="sidebar">
+
+            <!-- Logo -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-icon">
+                    M
+                </div>
+
+                <div class="logo-text">
+                    <strong>MQTT</strong>
+                    <span>Management</span>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-section-title">
+                    MAIN
+                </div>
+
+
+                <!-- Dashboard -->
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        ⌂
+                    </span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <div class="nav-section-title">
+                    USER MANAGEMENT
+                </div>
+
+
+                <!-- Add User -->
+
+                <a asp-area=""
+                   asp-controller="User"
+                   asp-action="AddUser"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        +
+                    </span>
+
+                    <span>
+                        Add User
+                    </span>
+
+                </a>
+
+
+                <!-- User List -->
+
+                <a asp-area=""
+                   asp-controller="User"
+                   asp-action="ListUser"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        👥
+                    </span>
+
+                    <span>
+                        Users
+                    </span>
+
+                </a>
+
+
+                <div class="nav-section-title">
+                    ROLE MANAGEMENT
+                </div>
+
+
+                <!-- Add Role -->
+
+                <a asp-area=""
+                   asp-controller="Role"
+                   asp-action="AddRole"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        +
+                    </span>
+
+                    <span>
+                        Add Role
+                    </span>
+
+                </a>
+
+
+                <!-- Role List -->
+
+                <a asp-area=""
+                   asp-controller="Role"
+                   asp-action="RoleList"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        🛡
+                    </span>
+
+                    <span>
+                        Roles
+                    </span>
+
+                </a>
+
+
+                <div class="nav-section-title">
+                    ACCESS CONTROL
+                </div>
+
+
+                <!-- Add Role ACL -->
+
+                <a asp-area=""
+                   asp-controller="RoleACL"
+                   asp-action="AddRoleACL"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        +
+                    </span>
+
+                    <span>
+                        Add Role ACL
+                    </span>
+
+                </a>
+
+
+                <!-- Role ACL List -->
+
+                <a asp-area=""
+                   asp-controller="RoleACL"
+                   asp-action="RoleAclList"
+                   class="sidebar-link">
+
+                    <span class="nav-icon">
+                        🔐
+                    </span>
+
+                    <span>
+                        Role ACL
+                    </span>
+
+                </a>
+
+            </nav>
+
+<!-- Sidebar Bottom -->
+
+<div class="sidebar-bottom">
+
+    <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        <div>
+            <strong>System Online</strong>
+            <small>MQTT Management</small>
+        </div>
+
+    </div>
+
+<form asp-controller="Login"
+      asp-action="Logout"
+      method="post"
+      class="logout-form"
+      onsubmit="return confirmLogout();">
+
+    @Html.AntiForgeryToken()
+
+    <button type="submit"
+            class="logout-button">
+
+        <span class="logout-icon">
+            ↪
+        </span>
+
+        <span>
+            Logout
+        </span>
+
+    </button>
+
+</form>
+
+<script>
+    function confirmLogout() {
+        return confirm("Are you sure you want to logout?");
+    }
+</script>
+
+</div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+             ========================= -->
+
+        <div class="main-wrapper">
+
+
+            <!-- TOP HEADER -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button class="mobile-menu-button"
+                            type="button"
+                            onclick="toggleSidebar()">
+
+                        ☰
+
+                    </button>
+
+                    <div>
+
+                        <span class="header-small-title">
+                            MANAGEMENT SYSTEM
+                        </span>
+
+                        <h5>
+                            @ViewData["Title"]
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <div class="user-profile">
+
+                        <div class="profile-avatar">
+                            U
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong>
+                                Administrator
+                            </strong>
+
+                            <span>
+                                System User
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <main class="main-content">
+
+                @RenderBody()
+
+            </main>
+
+
+            <!-- FOOTER -->
+
+            <footer class="main-footer">
+
+                <span>
+                    © 2026 FrontendMqttnet
+                </span>
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+
+                    Privacy Policy
+
+                </a>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE OVERLAY -->
+
+    <div class="sidebar-overlay"
+         onclick="toggleSidebar()">
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/htmx/htmx.min.js"></script>
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+
+    <script>
+
+        function toggleSidebar() {
+                
+            document
+                .querySelector(".sidebar")
+                .classList.toggle("sidebar-open");
+
+            document
+                .querySelector(".sidebar-overlay")
+                .classList.toggle("overlay-active");
+
+        }
+
+    </script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

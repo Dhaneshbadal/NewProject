@@ -1,0 +1,445 @@
+﻿```css
+/* =========================================
+   Client Details Page
+   ========================================= */
+.client-details-page {
+    padding: 24px;
+}
+
+
+/* =========================================
+   Page Header
+   ========================================= */
+
+.client-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+    .client-page-header h2 {
+        margin: 0 0 5px 0;
+        font-size: 26px;
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    .client-page-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+
+/* =========================================
+   Back Button
+   ========================================= */
+
+.client-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .client-back-button:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+
+
+/* =========================================
+   Cards
+   ========================================= */
+
+.client-card {
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   Client Header
+   ========================================= */
+
+.client-header-card {
+    padding: 24px;
+}
+
+.client-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.client-left {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Client Icon */
+
+.client-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    color: #475569;
+    font-size: 25px;
+}
+
+
+/* Client Information */
+
+.client-info h4 {
+    margin: 0 0 5px 0;
+    color: #1f2937;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.client-username {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+    .client-username strong {
+        color: #374151;
+    }
+
+
+/* =========================================
+   Client Actions
+   ========================================= */
+
+.client-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =========================================
+   Connected Status
+   ========================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #e8f7ee;
+    color: #198754;
+    border: 1px solid #b7dfc5;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #198754;
+    border-radius: 50%;
+}
+
+.status-badge.disconnected,
+.status-badge.locked {
+    background: #fce8e8;
+    color: #dc3545;
+    border-color: #f5c2c7;
+}
+
+    .status-badge.disconnected .status-dot,
+    .status-badge.locked .status-dot {
+        background: #dc3545;
+    }
+
+.status-badge.unavailable {
+    background: #f3f4f6;
+    color: #6b7280;
+    border-color: #d1d5db;
+}
+
+.status-badge.unavailable .status-dot {
+    background: #6b7280;
+}
+
+
+/* =========================================
+   Disconnect Button
+   ========================================= */
+
+.disconnect-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    background: #ffffff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .disconnect-button:hover {
+        background: #dc3545;
+        color: #ffffff;
+    }
+
+/* =========================================
+   Responsive Client Actions
+   ========================================= */
+/* Tablet */
+@media (max-width: 768px) {
+
+    .client-header {
+        flex-wrap: wrap;
+    }
+
+    .client-actions {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    .status-badge,
+    .disconnect-button {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 480px) {
+
+    .client-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .status-badge,
+    .disconnect-button {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+    }
+
+    .status-badge {
+        font-size: 13px;
+    }
+
+    .disconnect-button {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   Card Header
+   ========================================= */
+.client-card-header {
+    padding: 20px 24px 8px;
+    background: #ffffff;
+}
+
+    .client-card-header h5 {
+        margin: 0 0 4px 0;
+        color: #1f2937;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .client-card-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+
+/* =========================================
+   Card Body
+   ========================================= */
+
+.client-card-body {
+    padding: 24px;
+}
+
+
+/* =========================================
+   Information Box
+   ========================================= */
+
+.info-box {
+    height: 100%;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.info-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.info-value {
+    display: block;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+
+/* =========================================
+   Traffic Statistics
+   ========================================= */
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    padding: 18px;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+    .stat-box:hover {
+        background: #f8fafc;
+        transform: translateY(-2px);
+    }
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 20px;
+}
+
+.stat-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.stat-value {
+    margin: 0;
+    color: #1f2937;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Application Messages
+   ========================================= */
+
+.message-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    padding: 20px;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.message-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 20px;
+}
+
+.message-box h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .client-details-page {
+        padding: 15px;
+    }
+
+    .client-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .client-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .client-actions {
+        width: 100%;
+    }
+
+    .status-badge,
+    .disconnect-button {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .client-card-body {
+        padding: 18px;
+    }
+}
+
+```

@@ -1,0 +1,309 @@
+﻿/* =========================================================
+   ADD ROLE PAGE
+   ========================================================= */
+.add-role-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 40px;
+}
+
+
+.add-role-container {
+    width: 100%;
+    max-width: 720px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.add-role-header {
+    margin-bottom: 22px;
+}
+
+
+.add-role-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #0874dc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.add-role-header h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.role-success-alert {
+    min-height: 48px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #eaf9f1;
+    border: 1px solid #c7eedb;
+    color: #16794c;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+
+.success-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #16794c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+
+.success-close {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #16794c;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.add-role-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(23, 43, 77, 0.07);
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.role-card-header {
+    padding: 20px 25px;
+    background: #f7faff;
+    border-bottom: 1px solid #e5ebf2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.role-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #eaf3ff;
+    color: #0868d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+
+.role-card-header h3 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.role-card-header p {
+    margin: 3px 0 0;
+    color: #8a96a8;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CARD BODY
+   ========================================================= */
+
+.role-card-body {
+    padding: 28px 30px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.role-form-group {
+    margin-bottom: 22px;
+}
+
+
+    .role-form-group label {
+        display: block;
+        margin-bottom: 7px;
+        color: #344563;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.role-form-control {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #d9e1eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344563;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    .role-form-control:focus {
+        border-color: #1687e8;
+        box-shadow: 0 0 0 3px rgba(8, 104, 216, 0.10);
+    }
+
+
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
+
+.role-textarea {
+    min-height: 125px;
+    height: auto;
+    padding: 12px 13px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.role-validation {
+    display: block;
+    margin-top: 5px;
+    color: #d64535;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.role-form-actions {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #edf1f5;
+}
+
+
+.create-role-button {
+    min-width: 125px;
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background: #0868d8;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(8, 104, 216, 0.20);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    .create-role-button:hover {
+        background: #0759bd;
+        transform: translateY(-1px);
+        box-shadow: 0 7px 17px rgba(8, 104, 216, 0.28);
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .add-role-page {
+        padding: 5px 0 30px;
+    }
+
+    .add-role-container {
+        max-width: 100%;
+    }
+
+    .add-role-header h2 {
+        font-size: 26px;
+    }
+
+    .role-card-body {
+        padding: 24px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .add-role-header {
+        margin-bottom: 18px;
+    }
+
+        .add-role-header h2 {
+            font-size: 24px;
+        }
+
+    .role-card-header {
+        padding: 17px 18px;
+    }
+
+    .role-card-body {
+        padding: 20px 18px;
+    }
+
+    .role-form-group {
+        margin-bottom: 18px;
+    }
+
+    .create-role-button {
+        width: 100%;
+    }
+
+    .role-success-alert {
+        font-size: 12px;
+    }
+}

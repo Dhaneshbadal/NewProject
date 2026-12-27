@@ -1,0 +1,125 @@
+﻿@model FrontendMqttnet.ViewModels.AddRoleAclViewModel
+
+@{
+    ViewData["Title"] = "Add Role ACL";
+}
+
+<link rel="stylesheet"
+      href="~/css/AddRoleAcl.css"
+      asp-append-version="true" />
+
+<div class="role-acl-page">
+
+    <div class="role-acl-container">
+
+        <h2>Add Role ACL</h2>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <form asp-action="AddRoleAcl"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="acl-form-group">
+
+                <label asp-for="RoleId">
+                    Role
+                </label>
+
+                <select asp-for="RoleId"
+                        class="acl-form-control">
+
+                    <option value="">
+                        Select Role
+                    </option>
+
+                    @foreach (var role in ViewBag.Roles)
+                    {
+                        <option value="@role.Id">
+                            @role.Name
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="RoleId"
+                      class="acl-validation">
+                </span>
+
+            </div>
+
+
+            <div class="acl-form-group">
+
+                <label asp-for="Topic">
+                    Topic
+                </label>
+
+                <input asp-for="Topic"
+                       class="acl-form-control"
+                       placeholder="/REPL/school001/#" />
+
+                <span asp-validation-for="Topic"
+                      class="acl-validation">
+                </span>
+
+            </div>
+
+
+            <div class="acl-form-group">
+
+                <label asp-for="Access">
+                    Access
+                </label>
+
+                <select asp-for="Access"
+                        class="acl-form-control"
+                        asp-items="Html.GetEnumSelectList<FrontendMqttnet.ViewModels.MqttAclAccess>()">
+
+                    <option value="">
+                        Select Access
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Access"
+                      class="acl-validation">
+                </span>
+
+            </div>
+
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="acl-validation-summary">
+                    @Html.ValidationSummary(
+                        true,
+                        "",
+                        new { @class = "text-danger" })
+                </div>
+            }
+
+
+            <button type="submit"
+                    class="add-acl-btn">
+                Add ACL
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

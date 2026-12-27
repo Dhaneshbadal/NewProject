@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/REPL.Api/REPL.Api.csproj" />
+    <Project Path="src/REPL.Application/REPL.Application.csproj" />
+    <Project Path="src/REPL.Domain/REPL.Domain.csproj" />
+    <Project Path="src/REPL.Frontend/FrontendMqttnet.csproj" />
+    <Project Path="src/REPL.Infrastructure/REPL.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/REPL.MqttBroker/">
+    <File Path="appsettings.Development.json" />
+    <Project Path="src/REPL.MqttBroker/MqttBroker.csproj" />
+  </Folder>
+</Solution>

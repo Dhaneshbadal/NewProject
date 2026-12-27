@@ -1,0 +1,379 @@
+﻿/* ================================
+   Role ACL List Page
+================================ */
+.role-acl-list-page {
+    width: 100%;
+    padding: 10px 0 30px;
+}
+
+
+/* ================================
+   Heading
+================================ */
+
+.role-acl-list-page > h2 {
+    margin: 0 0 24px;
+    color: #172b4d;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* ================================
+   Alert Messages
+================================ */
+
+.role-acl-list-page .alert {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+
+/* ================================
+   Role Selection Card
+================================ */
+
+.role-selection-card {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(30, 55, 90, 0.05);
+}
+
+
+/* ================================
+   Role Select
+================================ */
+
+.role-select-group {
+    max-width: 500px;
+}
+
+    .role-select-group .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #344054;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+.role-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 13px;
+    background: #ffffff;
+    border: 1px solid #d0d9e5;
+    border-radius: 8px;
+    color: #172b4d;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .role-select:focus {
+        border-color: #0868d8;
+        box-shadow: 0 0 0 3px rgba(8, 104, 216, 0.10);
+        outline: none;
+    }
+
+
+/* ================================
+   Add ACL
+================================ */
+
+.add-acl-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.add-acl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    background: #0868d8;
+    color: #ffffff;
+    border: 1px solid #0868d8;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .add-acl-btn:hover {
+        background: #0759bd;
+        border-color: #0759bd;
+        color: #ffffff;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+
+/* ================================
+   ACL Table Card
+================================ */
+
+.acl-table-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(30, 55, 90, 0.07);
+    overflow: hidden;
+}
+
+
+/* ================================
+   Responsive Wrapper
+================================ */
+
+.acl-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ================================
+   Table
+================================ */
+
+.acl-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+    .acl-table thead {
+        background: #f5f8fc;
+    }
+
+    .acl-table th {
+        padding: 16px 20px;
+        text-align: left;
+        color: #53657d;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e3eaf2;
+    }
+
+    .acl-table td {
+        padding: 17px 20px;
+        color: #344054;
+        font-size: 14px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: middle;
+    }
+
+    .acl-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+        .acl-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .acl-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+/* ================================
+   Topic
+================================ */
+
+.topic-value {
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+
+/* ================================
+   Access Badge
+================================ */
+
+.access-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    background: #eaf3ff;
+    color: #0868d8;
+    border: 1px solid #d6e8ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ================================
+   Actions
+================================ */
+
+.acl-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.delete-acl-form {
+    display: inline;
+    margin: 0;
+}
+
+
+/* ================================
+   Edit Button
+================================ */
+
+.edit-acl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 13px;
+    background: #eaf3ff;
+    color: #0868d8;
+    border: 1px solid #d6e8ff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .edit-acl-btn:hover {
+        background: #0868d8;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+
+/* ================================
+   Delete Button
+================================ */
+
+.delete-acl-btn {
+    min-height: 34px;
+    padding: 0 13px;
+    background: #fff1f1;
+    color: #d92d20;
+    border: 1px solid #ffd6d3;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .delete-acl-btn:hover {
+        background: #d92d20;
+        color: #ffffff;
+        border-color: #d92d20;
+    }
+
+
+/* ================================
+   No ACL Message
+================================ */
+
+.no-acl-message {
+    padding: 35px 20px !important;
+    text-align: center;
+    color: #667085;
+    font-size: 14px;
+}
+
+
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+
+    .role-acl-list-page {
+        padding-top: 5px;
+    }
+
+        .role-acl-list-page > h2 {
+            font-size: 24px;
+        }
+
+    .role-selection-card {
+        padding: 20px;
+    }
+
+    .acl-table th,
+    .acl-table td {
+        padding: 14px 16px;
+    }
+}
+
+
+/* ================================
+   Mobile
+================================ */
+
+@media (max-width: 576px) {
+
+    .role-acl-list-page > h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .role-selection-card {
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .role-select-group {
+        max-width: 100%;
+    }
+
+    .role-select {
+        min-height: 43px;
+    }
+
+    .add-acl-container {
+        justify-content: stretch;
+    }
+
+    .add-acl-btn {
+        width: 100%;
+    }
+
+    .acl-table-card {
+        border-radius: 10px;
+    }
+
+    .acl-table {
+        min-width: 600px;
+    }
+
+        .acl-table th {
+            font-size: 12px;
+        }
+
+        .acl-table td {
+            font-size: 13px;
+        }
+
+    .edit-acl-btn,
+    .delete-acl-btn {
+        min-height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}

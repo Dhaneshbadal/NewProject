@@ -1,0 +1,150 @@
+﻿@model FrontendMqttnet.ViewModels.AddRoleViewModel
+
+@{
+    ViewData["Title"] = "Add Role";
+}
+
+<link rel="stylesheet"
+      href="~/css/AddRole.css"
+      asp-append-version="true" />
+
+
+<div class="add-role-page">
+
+    <div class="add-role-container">
+
+        <!-- Page Header -->
+
+        <div class="add-role-header">
+
+            <span class="add-role-label">
+                ROLE MANAGEMENT
+            </span>
+
+            <h2>
+                Add Role
+            </h2>
+
+        </div>
+
+
+        <!-- Success Message -->
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="role-success-alert">
+
+                <span class="success-icon">
+                    ✓
+                </span>
+
+                <span>
+                    @TempData["SuccessMessage"]
+                </span>
+
+                <button type="button"
+                        class="success-close"
+                        onclick="this.parentElement.remove()">
+
+                    ×
+
+                </button>
+
+            </div>
+        }
+
+
+        <!-- Form Card -->
+
+        <div class="add-role-card">
+
+            <div class="role-card-header">
+
+                <div class="role-icon">
+                    🛡
+                </div>
+
+                <div>
+
+                    <h3>
+                        Add Role
+                    </h3>
+
+                    <p>
+                        Create a new role
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="role-card-body">
+
+                <form asp-action="AddRole"
+                      method="post">
+
+
+                    <!-- Role Name -->
+
+                    <div class="role-form-group">
+
+                        <label asp-for="Name">
+                            Role Name
+                        </label>
+
+                        <input asp-for="Name"
+                               class="role-form-control" />
+
+                        <span asp-validation-for="Name"
+                              class="role-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Role Description -->
+
+                    <div class="role-form-group">
+
+                        <label asp-for="Description">
+                            Role Description
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="role-form-control role-textarea"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="role-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Submit -->
+
+                    <div class="role-form-actions">
+
+                        <button type="submit"
+                                class="create-role-button">
+
+                            Create Role
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

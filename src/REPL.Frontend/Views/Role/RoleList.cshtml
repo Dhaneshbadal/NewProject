@@ -1,0 +1,111 @@
+﻿@model List<FrontendMqttnet.ViewModels.RoleViewModel>
+
+<link rel="stylesheet"
+      href="~/css/RoleList.css"
+      asp-append-version="true" />
+
+<div class="role-list-page">
+
+    <div class="role-list-header">
+        <h2>Roles</h2>
+
+        <a asp-controller="Role"
+           asp-action="AddRole"
+           class="add-role-btn">
+            Add Role
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="role-table-card">
+
+        <div class="role-table-wrapper">
+
+            <table class="role-table">
+                <thead>
+                    <tr>
+                        <th>Role Name</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var role in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="role-name">
+                                    @role.Name
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="role-description">
+                                    @role.Description
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="role-actions">
+
+                                    <a asp-controller="Role"
+                                       asp-action="EditRole"
+                                       asp-route-id="@role.Id"
+                                       class="edit-role-btn">
+                                        Edit
+                                    </a>
+
+                                    <form asp-controller="Role"
+                                          asp-action="DeleteRole"
+                                          method="post"
+                                          class="delete-role-form"
+                                          onsubmit="return confirmDelete('@role.Name');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@role.Id" />
+
+                                        <button type="submit"
+                                                class="delete-role-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function confirmDelete(roleName) {
+        return confirm(
+            "Are you sure you want to delete the role '" +
+            roleName +
+            "'?\n\n" +
+            "This action cannot be undone."
+        );
+    }
+</script>

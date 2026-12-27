@@ -1,0 +1,363 @@
+﻿/* =========================================================
+   USERS PAGE
+   ========================================================= */
+.users-page {
+    width: 100%;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.users-page-header {
+    margin-bottom: 25px;
+}
+
+
+.page-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #0874dc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.page-heading h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.custom-alert {
+    min-height: 48px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+
+.success-alert {
+    color: #16794c;
+    background: #eaf9f1;
+    border: 1px solid #c7eedb;
+}
+
+
+.error-alert {
+    color: #c0392b;
+    background: #fff0ee;
+    border: 1px solid #ffd4cf;
+}
+
+
+.alert-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: currentColor;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+
+.alert-message {
+    flex: 1;
+}
+
+
+.alert-close {
+    border: none;
+    background: transparent;
+    color: currentColor;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.users-table-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e4eaf2;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.06);
+}
+
+
+/* =========================================================
+   TABLE TITLE
+   ========================================================= */
+
+.table-title {
+    padding: 21px 24px;
+    border-bottom: 1px solid #e7edf4;
+    background: #ffffff;
+}
+
+
+    .table-title h3 {
+        margin: 0;
+        color: #172b4d;
+        font-size: 18px;
+        font-weight: 650;
+    }
+
+
+    .table-title p {
+        margin: 4px 0 0;
+        color: #8995a6;
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.users-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+
+    /* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+    .users-table thead {
+        background: #f5f9ff;
+    }
+
+
+    .users-table th {
+        padding: 15px 20px;
+        color: #65748a;
+        border-bottom: 1px solid #e2e9f2;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+    .users-table td {
+        padding: 16px 20px;
+        color: #344563;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+
+    .users-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+
+        .users-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+
+        .users-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+/* =========================================================
+   USERNAME
+   ========================================================= */
+
+.username-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #172b4d;
+    font-weight: 600;
+}
+
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient( 135deg, #0868d8, #1593f0 );
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ROLE
+   ========================================================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eaf3ff;
+    color: #0868d8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   HIERARCHY
+   ========================================================= */
+
+.hierarchy-value {
+    color: #526174;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   CREATED DATE
+   ========================================================= */
+
+.created-date {
+    color: #68778c;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   EDIT BUTTON
+   ========================================================= */
+
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: #eaf3ff;
+    border: 1px solid #d4e7ff;
+    color: #0868d8;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+
+    .edit-button:hover {
+        background: #0868d8;
+        color: #ffffff;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================================
+   DELETE BUTTON
+   ========================================================= */
+
+.delete-form {
+    margin: 0;
+}
+
+
+.delete-button {
+    min-width: 60px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: #fff0ee;
+    border: 1px solid #ffd5d0;
+    color: #d64535;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+
+    .delete-button:hover {
+        background: #d64535;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .page-heading h2 {
+        font-size: 26px;
+    }
+
+    .users-table {
+        min-width: 750px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .users-table-card {
+        border-radius: 10px;
+    }
+
+    .table-title {
+        padding: 18px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 13px 15px;
+    }
+}

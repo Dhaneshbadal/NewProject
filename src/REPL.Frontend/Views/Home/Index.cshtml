@@ -1,0 +1,233 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<link rel="stylesheet" href="~/css/Home.css" asp-append-version="true" />
+
+<div class="dashboard-page">
+
+    <div class="dashboard-header">
+
+        <div>
+            <h1>Welcome</h1>
+            <p>MQTT Management Dashboard</p>
+        </div>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                👥
+            </div>
+
+            <div class="card-content">
+
+                <span class="card-title">
+                    Connected Clients
+                </span>
+
+                <strong class="client-count">
+                    @ViewBag.TotalClients
+                </strong>
+
+                <a asp-controller="Client"
+                   asp-action="ConnectedClientList"
+                   class="edit-button">
+                    Client List
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                🛡
+            </div>
+
+            <div class="card-content">
+
+                <span class="card-title">
+                    Roles
+                </span>
+
+                <strong>
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                🔐
+            </div>
+
+            <div class="card-content">
+
+                <span class="card-title">
+                    Role ACL
+                </span>
+
+                <strong>
+                    --
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="card-icon">
+                ●
+            </div>
+
+            <div class="card-content">
+
+                <span class="card-title">
+                    System Status
+                </span>
+
+                <strong class="status-online">
+                    Online
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick Access -->
+
+    <div class="dashboard-section">
+
+        <h2>Quick Access</h2>
+
+        <div class="quick-access-grid">
+
+            <a asp-controller="User"
+               asp-action="AddUser"
+               class="quick-access-card">
+
+                <span class="quick-icon">
+                    +
+                </span>
+
+                <span>
+                    Add User
+                </span>
+
+            </a>
+
+
+            <a asp-controller="Role"
+               asp-action="AddRole"
+               class="quick-access-card">
+
+                <span class="quick-icon">
+                    +
+                </span>
+
+                <span>
+                    Add Role
+                </span>
+
+            </a>
+
+
+            <a asp-controller="RoleACL"
+               asp-action="AddRoleACL"
+               class="quick-access-card">
+
+                <span class="quick-icon">
+                    +
+                </span>
+
+                <span>
+                    Add Role ACL
+                </span>
+
+            </a>
+
+
+            <a asp-controller="User"
+               asp-action="ListUser"
+               class="quick-access-card">
+
+                <span class="quick-icon">
+                    👥
+                </span>
+
+                <span>
+                    Users
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- System Information -->
+
+    <div class="dashboard-section">
+
+        <h2>System Information</h2>
+
+        <div class="system-info-card">
+
+            <div class="system-info-row">
+
+                <span>
+                    Application
+                </span>
+
+                <strong>
+                    MQTT Management
+                </strong>
+
+            </div>
+
+            <div class="system-info-row">
+
+                <span>
+                    Status
+                </span>
+
+                <strong class="status-online">
+                    System Online
+                </strong>
+
+            </div>
+
+            <div class="system-info-row">
+
+                <span>
+                    Access Control
+                </span>
+
+                <strong>
+                    Role ACL
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,346 @@
+﻿/* =========================================================
+   EDIT USER PAGE
+   ========================================================= */
+.edit-user-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 40px;
+}
+
+
+.edit-user-container {
+    width: 100%;
+    max-width: 720px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.edit-user-header {
+    margin-bottom: 22px;
+}
+
+
+.edit-page-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #0874dc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.edit-user-header h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.edit-alert {
+    min-height: 48px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #eaf9f1;
+    border: 1px solid #c7eedb;
+    color: #16794c;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+
+.edit-alert-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #16794c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+
+.edit-alert-message {
+    flex: 1;
+}
+
+
+.edit-alert-close {
+    border: none;
+    background: transparent;
+    color: #16794c;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.edit-user-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(23, 43, 77, 0.07);
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.edit-card-header {
+    padding: 20px 25px;
+    background: #f7faff;
+    border-bottom: 1px solid #e5ebf2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.edit-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #eaf3ff;
+    color: #0868d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.edit-card-header h3 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.edit-card-header p {
+    margin: 3px 0 0;
+    color: #8a96a8;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CARD BODY
+   ========================================================= */
+
+.edit-card-body {
+    padding: 28px 30px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.edit-form-group {
+    margin-bottom: 21px;
+}
+
+
+    .edit-form-group label {
+        display: block;
+        margin-bottom: 7px;
+        color: #344563;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   INPUT / SELECT
+   ========================================================= */
+
+.edit-form-control {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #d9e1eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344563;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    .edit-form-control::placeholder {
+        color: #a0aab8;
+    }
+
+
+    .edit-form-control:focus {
+        border-color: #1687e8;
+        box-shadow: 0 0 0 3px rgba(8, 104, 216, 0.10);
+    }
+
+
+select.edit-form-control {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.edit-validation {
+    display: block;
+    margin-top: 5px;
+    color: #d64535;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FORM BUTTONS
+   ========================================================= */
+
+.edit-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #edf1f5;
+}
+
+
+.update-user-button {
+    min-width: 125px;
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background: #0868d8;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(8, 104, 216, 0.20);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+    .update-user-button:hover {
+        background: #0759bd;
+        transform: translateY(-1px);
+        box-shadow: 0 7px 17px rgba(8, 104, 216, 0.28);
+    }
+
+
+.cancel-user-button {
+    min-width: 85px;
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid #d8e0e9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #65748a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+
+    .cancel-user-button:hover {
+        background: #f5f8fb;
+        border-color: #c9d3df;
+        color: #344563;
+        text-decoration: none;
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .edit-user-page {
+        padding: 5px 0 30px;
+    }
+
+    .edit-user-container {
+        max-width: 100%;
+    }
+
+    .edit-user-header h2 {
+        font-size: 26px;
+    }
+
+    .edit-card-body {
+        padding: 24px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .edit-user-header {
+        margin-bottom: 18px;
+    }
+
+        .edit-user-header h2 {
+            font-size: 24px;
+        }
+
+    .edit-card-header {
+        padding: 17px 18px;
+    }
+
+    .edit-card-body {
+        padding: 20px 18px;
+    }
+
+    .edit-form-group {
+        margin-bottom: 18px;
+    }
+
+    .edit-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .update-user-button,
+    .cancel-user-button {
+        width: 100%;
+    }
+
+    .edit-alert {
+        font-size: 12px;
+    }
+}

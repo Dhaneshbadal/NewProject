@@ -1,0 +1,699 @@
+﻿@model FrontendMqttnet.ViewModels.ClientDetailsResponse
+
+@{
+    ViewData["Title"] = "Client Details";
+    var isClientConnected =
+        ViewData["IsClientConnected"] is bool connected && connected;
+    var isDeviceLockStatusAvailable =
+        ViewData["IsDeviceLockStatusAvailable"] is bool statusAvailable &&
+        statusAvailable;
+    var isDeviceLocked =
+        ViewData["IsDeviceLocked"] is bool locked && locked;
+    var parametersAvailable =
+        ViewData["DeviceParametersAvailable"] is bool available && available;
+    var parametersJson =
+        ViewData["DeviceParameters"] as string ?? "{}";
+}
+
+<link rel="stylesheet"
+      href="~/css/client-details.css"
+      asp-append-version="true" />
+
+<div class="client-details-page">
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="alert alert-success" role="alert">@successMessage</div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+
+    @if (ViewData["DeviceLockStatusError"] is string lockStatusError)
+    {
+        <div class="alert alert-warning" role="alert">
+            Device lock status is unavailable: @lockStatusError
+        </div>
+    }
+
+    @if (ViewData["DeviceParametersError"] is string parametersError)
+    {
+        <div class="alert alert-warning" role="alert">
+            Device parameters are unavailable: @parametersError
+        </div>
+    }
+
+    <!-- Page Header -->
+    <div class="client-page-header">
+
+        <div>
+            <h2>Connected Client Details</h2>
+            <p>
+                View connection and messaging information for this client.
+            </p>
+        </div>
+
+        <a asp-controller="Client"
+           asp-action="ConnectedClientList"
+           class="client-back-button">
+            <i class="bi bi-arrow-left"></i>
+            Back to Clients
+        </a>
+
+    </div>
+
+
+    <!-- Client Header Card -->
+    <div class="client-card client-header-card">
+
+        <div class="client-header">
+
+            <!-- Client Information -->
+            <div class="client-left">
+
+                <div class="client-icon">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+
+                <div class="client-info">
+
+                    <h4>
+                        @Model.ClientId
+                    </h4>
+
+                    <div class="client-username">
+                        Username:
+                        <strong>
+                            @(Model.Username ?? "N/A")
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Status and Disconnect -->
+            <div class="client-actions">
+
+                <span class="status-badge @(isClientConnected ? "" : "disconnected")">
+                    <span class="status-dot"></span>
+                    @(isClientConnected ? "Connected" : "Disconnected")
+                </span>
+
+                @if (isDeviceLockStatusAvailable)
+                {
+                    <span class="status-badge @(isDeviceLocked ? "locked" : "")">
+                        <span class="status-dot"></span>
+                        @(isDeviceLocked ? "Locked" : "Unlocked")
+                    </span>
+                }
+                else
+                {
+                    <span class="status-badge unavailable">
+                        Lock status unavailable
+                    </span>
+                }
+
+                <form asp-controller="Client"
+                      asp-action="RebootDevice"
+                      asp-route-id="@Model.ClientId"
+                      method="post"
+                      class="d-inline"
+                      onsubmit="return confirm('Send a reboot command to this device?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="btn btn-warning btn-sm"
+                            disabled="@(!isClientConnected)">
+                        Reboot device
+                    </button>
+                </form>
+
+                <form asp-controller="Client"
+                      asp-action="RecoverDevice"
+                      asp-route-id="@Model.ClientId"
+                      method="post"
+                      class="d-inline"
+                      onsubmit="return confirm('Factory reset will restore default settings on this device. This cannot be undone. Continue?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="btn btn-danger btn-sm"
+                            disabled="@(!isClientConnected)">
+                        Factory reset
+                    </button>
+                </form>
+
+                <form asp-controller="Client"
+                      asp-action="GetDeviceLog"
+                      asp-route-id="@Model.ClientId"
+                      method="post"
+                      class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="btn btn-secondary btn-sm"
+                            disabled="@(!isClientConnected)">
+                        Get device log
+                    </button>
+                </form>
+
+                @if (isClientConnected && isDeviceLockStatusAvailable)
+                {
+                    <form asp-controller="Client"
+                          asp-action="@(isDeviceLocked ? "UnlockDevice" : "LockDevice")"
+                          asp-route-id="@Model.ClientId"
+                          method="post"
+                          class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to @(isDeviceLocked ? "unlock" : "lock") this device?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                class="btn @(isDeviceLocked ? "btn-success" : "btn-danger") btn-sm">
+                            @(isDeviceLocked ? "Unlock device" : "Lock device")
+                        </button>
+                    </form>
+                }
+
+                <button type="button"
+                        class="disconnect-button">
+                    <i class="bi bi-power"></i>
+                    Disconnect
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Firmware Update -->
+    <div class="client-card">
+        <div class="client-card-header">
+            <h5>Update Device Firmware</h5>
+            <p>Provide the firmware version, package URL, and MD5 supplied by your device vendor.</p>
+        </div>
+
+        <div class="client-card-body">
+            <form asp-controller="Client"
+                  asp-action="UpdateDeviceFirmware"
+                  asp-route-id="@Model.ClientId"
+                  method="post"
+                  onsubmit="return confirm('Send this firmware update to the device? The device may restart during installation.');">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="firmwareMessage" class="form-label">
+                            Firmware version
+                        </label>
+                        <input id="firmwareMessage"
+                               name="firmwareMessage"
+                               class="form-control"
+                               type="text"
+                               maxlength="100"
+                               required />
+                    </div>
+                    <div class="col-md-5">
+                        <label for="firmwarePath" class="form-label">
+                            Firmware package URL
+                        </label>
+                        <input id="firmwarePath"
+                               name="firmwarePath"
+                               class="form-control"
+                               type="url"
+                               required />
+                    </div>
+                    <div class="col-md-3">
+                        <label for="firmwareMd5" class="form-label">
+                            Firmware MD5
+                        </label>
+                        <input id="firmwareMd5"
+                               name="firmwareMd5"
+                               class="form-control"
+                               type="text"
+                               maxlength="128"
+                               required />
+                    </div>
+                </div>
+                <button type="submit"
+                        class="btn btn-warning mt-3"
+                        disabled="@(!isClientConnected)">
+                    Send firmware update
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Device Parameters -->
+    <div class="client-card">
+        <div class="client-card-header">
+            <h5>Device Parameters</h5>
+            <p>Fetch and update local settings, recognition settings, and advanced settings.</p>
+        </div>
+
+        <div class="client-card-body">
+            @if (parametersAvailable)
+            {
+                <form asp-controller="Client"
+                      asp-action="SendParameters"
+                      asp-route-id="@Model.ClientId"
+                      method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="parametersJson" class="form-label">
+                            Parameter JSON
+                        </label>
+                        <textarea id="parametersJson"
+                                  name="parametersJson"
+                                  class="form-control font-monospace"
+                                  rows="18"
+                                  spellcheck="false">@parametersJson</textarea>
+                    </div>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            disabled="@(!isClientConnected)">
+                        Save parameters
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Parameters could not be loaded for this device.
+                </p>
+            }
+        </div>
+    </div>
+
+
+    <!-- Connection Information -->
+    <div class="client-card">
+
+        <div class="client-card-header">
+
+            <h5>
+                Connection Information
+            </h5>
+
+            <p>
+                Basic information about the MQTT client connection.
+            </p>
+
+        </div>
+
+
+        <div class="client-card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Client ID
+                        </span>
+
+                        <span class="info-value">
+                            @Model.ClientId
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Username
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.Username ?? "N/A")
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Connected At
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.ConnectedAt
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm:ss"))
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Remote Endpoint
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.RemoteEndpoint ?? "N/A")
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Protocol Version
+                        </span>
+
+                        <span class="info-value">
+                            @Model.ProtocolVersion
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Traffic Statistics -->
+    <div class="client-card">
+
+        <div class="client-card-header">
+
+            <h5>
+                Traffic Statistics
+            </h5>
+
+            <p>
+                MQTT packets and data transferred by the client.
+            </p>
+
+        </div>
+
+
+        <div class="client-card-body">
+
+            <div class="row g-4">
+
+
+                <!-- Bytes Received -->
+                <div class="col-md-3">
+
+                    <div class="stat-box">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-download"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="stat-label">
+                                Bytes Received
+                            </span>
+
+                            <h4 class="stat-value">
+                                @Model.BytesReceived
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Bytes Sent -->
+                <div class="col-md-3">
+
+                    <div class="stat-box">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-upload"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="stat-label">
+                                Bytes Sent
+                            </span>
+
+                            <h4 class="stat-value">
+                                @Model.BytesSent
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Received Packets -->
+                <div class="col-md-3">
+
+                    <div class="stat-box">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="stat-label">
+                                Received Packets
+                            </span>
+
+                            <h4 class="stat-value">
+                                @Model.ReceivedPackets
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sent Packets -->
+                <div class="col-md-3">
+
+                    <div class="stat-box">
+
+                        <div class="stat-icon">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="stat-label">
+                                Sent Packets
+                            </span>
+
+                            <h4 class="stat-value">
+                                @Model.SentPackets
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Application Messages -->
+    <div class="client-card">
+
+        <div class="client-card-header">
+
+            <h5>
+                Application Messages
+            </h5>
+
+            <p>
+                MQTT application message statistics.
+            </p>
+
+        </div>
+
+
+        <div class="client-card-body">
+
+            <div class="row g-4">
+
+
+                <!-- Received -->
+                <div class="col-md-6">
+
+                    <div class="message-box">
+
+                        <div class="message-icon">
+                            <i class="bi bi-chat-left-arrow"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="info-label">
+                                Received Application Messages
+                            </span>
+
+                            <h3>
+                                @Model.ReceivedApplicationMessages
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sent -->
+                <div class="col-md-6">
+
+                    <div class="message-box">
+
+                        <div class="message-icon">
+                            <i class="bi bi-chat-right-arrow"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="info-label">
+                                Sent Application Messages
+                            </span>
+
+                            <h3>
+                                @Model.SentApplicationMessages
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Last Activity -->
+    <div class="client-card">
+
+        <div class="client-card-header">
+
+            <h5>
+                Last Activity
+            </h5>
+
+            <p>
+                Most recent packet activity from the client.
+            </p>
+
+        </div>
+
+
+        <div class="client-card-body">
+
+            <div class="row g-4">
+
+
+                <!-- Last Packet Received -->
+                <div class="col-md-4">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Last Packet Received
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.LastPacketReceived?
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm:ss") ?? "N/A")
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Last Packet Sent -->
+                <div class="col-md-4">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Last Packet Sent
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.LastPacketSent?
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm:ss") ?? "N/A")
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Last Non Keep Alive -->
+                <div class="col-md-4">
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Last Non-KeepAlive Packet
+                        </span>
+
+                        <span class="info-value">
+                            @(Model.LastNonKeepAlivePacketReceived?
+                                .ToLocalTime()
+                                .ToString("yyyy-MM-dd HH:mm:ss") ?? "N/A")
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

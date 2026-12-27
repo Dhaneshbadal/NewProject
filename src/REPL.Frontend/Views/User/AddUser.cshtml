@@ -1,0 +1,227 @@
+﻿@model FrontendMqttnet.ViewModels.AddUserViewModel
+
+@{
+    ViewData["Title"] = "Add User";
+}
+
+<link rel="stylesheet" href="~/css/AddUser.css" />
+
+<div class="add-user-page">
+
+    <div class="add-user-card">
+
+        <!-- Left Information Panel -->
+        <div class="user-info-panel">
+
+            <div class="info-icon">
+                <span>+</span>
+            </div>
+
+            <h1>Add New User</h1>
+
+            <p>
+                Create a new user account and assign the appropriate
+                role and hierarchy.
+            </p>
+
+            <div class="info-items">
+
+                <div class="info-item">
+                    <div class="info-number">01</div>
+                    <div>
+                        <strong>User Information</strong>
+                        <span>Enter username and password</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-number">02</div>
+                    <div>
+                        <strong>Assign Role</strong>
+                        <span>Select the user's system role</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-number">03</div>
+                    <div>
+                        <strong>Set Hierarchy</strong>
+                        <span>Define the user's hierarchy level</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Form Panel -->
+        <div class="user-form-panel">
+
+            <div class="form-header">
+                <span class="form-label-top">USER MANAGEMENT</span>
+                <h2>Create User</h2>
+                <p>
+                    Fill in the details below to create a new user.
+                </p>
+            </div>
+
+
+            @* Success Message *@
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="custom-alert success-alert">
+                    <span class="alert-icon">✓</span>
+                    <span>@TempData["SuccessMessage"]</span>
+                </div>
+            }
+
+
+            @* Error Message *@
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="custom-alert error-alert">
+                    <span class="alert-icon">!</span>
+                    <span>@TempData["ErrorMessage"]</span>
+                </div>
+            }
+
+
+            <form asp-controller="User"
+                  asp-action="AddUser"
+                  method="post"
+                  class="user-form">
+
+                <div class="form-group">
+                    <label asp-for="Username">Username</label>
+
+                    @await Html.PartialAsync(
+    "_UsernameInput",
+    Model?.Username ?? "")
+
+                    <span asp-validation-for="Username"
+                          class="validation-message">
+                    </span>
+                </div>
+
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label asp-for="Password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control custom-input"
+                               placeholder="Enter password"
+                               autocomplete="new-password" />
+
+                    </div>
+
+                    <span asp-validation-for="Password"
+                          class="validation-message">
+                    </span>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="RoleName">Role</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🛡</span>
+
+                        <select asp-for="RoleName"
+                                class="form-select custom-input">
+
+                            <option value="">Select Role</option>
+
+                            @if (ViewBag.Roles != null)
+                            {
+                                foreach (var role in ViewBag.Roles)
+                                {
+                                    <option value="@role.Name">
+                                        @role.Name
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <span asp-validation-for="RoleName"
+                          class="validation-message">
+                    </span>
+                </div>
+
+
+                <!-- Hierarchy -->
+                <div class="form-group">
+
+                    <label asp-for="HierarchyUsername">
+                        Hierarchy
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">↳</span>
+
+                        <select asp-for="HierarchyUsername"
+                                class="form-select custom-input">
+
+                            <option value="">Select hierarchy</option>
+                            @if (ViewBag.Users != null)
+                            {
+                                foreach (var user in ViewBag.Users)
+                                {
+                                    <option value="@user.Username">
+                                        @user.Username
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <span asp-validation-for="HierarchyUsername"
+                          class="validation-message">
+                    </span>
+
+                </div>
+
+
+                <!-- Button -->
+                <button type="submit" class="btn-add-user">
+
+                    <span>Create User</span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

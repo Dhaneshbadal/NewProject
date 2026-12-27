@@ -1,0 +1,226 @@
+﻿@model FrontendMqttnet.ViewModels.UpdateUserViewModel
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<link rel="stylesheet"
+      href="~/css/EditUser.css"
+      asp-append-version="true" />
+
+
+<div class="edit-user-page">
+
+    <div class="edit-user-container">
+
+        <!-- Page Header -->
+
+        <div class="edit-user-header">
+
+            <span class="edit-page-label">
+                USER MANAGEMENT
+            </span>
+
+            <h2>
+                Edit User
+            </h2>
+
+        </div>
+
+
+        <!-- Success Message -->
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="edit-alert">
+
+                <span class="edit-alert-icon">
+                    ✓
+                </span>
+
+                <span class="edit-alert-message">
+                    @TempData["SuccessMessage"]
+                </span>
+
+                <button type="button"
+                        class="edit-alert-close"
+                        onclick="this.parentElement.remove()">
+
+                    ×
+
+                </button>
+
+            </div>
+        }
+
+
+        <!-- Form Card -->
+
+        <div class="edit-user-card">
+
+            <div class="edit-card-header">
+
+                <div class="edit-card-icon">
+                    ✎
+                </div>
+
+                <div>
+
+                    <h3>
+                        Edit User
+                    </h3>
+
+                    <p>
+                        Update user information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="edit-card-body">
+
+                <form asp-controller="User"
+                      asp-action="EditUser"
+                      method="post">
+                        
+                    <input type="hidden"
+                           asp-for="Id" />
+
+                            <div asp-validation-summary="ModelOnly" class="edit-validation"></div>
+                    <!-- Username -->
+
+                    <div class="edit-form-group">
+
+                        <label asp-for="Username">
+                            Username
+                        </label>
+
+                        <input asp-for="Username"
+                               class="edit-form-control" />
+
+                        <span asp-validation-for="Username"
+                              class="edit-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- New Password -->
+
+                    <div class="edit-form-group">
+
+                        <label asp-for="Password">
+                            New Password
+                        </label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               placeholder="Enter new password"
+                               class="edit-form-control" />
+
+                        <span asp-validation-for="Password"
+                              class="edit-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Role -->
+
+                    <div class="edit-form-group">
+
+                        <label asp-for="RoleName">
+                            Role
+                        </label>
+
+<select asp-for="RoleName"
+        class="edit-form-control">
+
+    <option value="">
+        Select Role
+    </option>
+
+    @if (ViewBag.Roles != null)
+    {
+        foreach (var role in ViewBag.Roles)
+        {
+            <option value="@role.Name">
+                @role.Name
+            </option>
+        }
+    }
+
+</select>
+
+<span asp-validation-for="RoleName"
+      class="text-danger">
+</span>
+
+                    </div>
+
+
+                    <!-- Hierarchy -->
+
+                    <div class="edit-form-group">
+
+                        <label asp-for="HierarchyUsername">
+                            Hierarchy
+                        </label>
+
+                        <select asp-for="HierarchyUsername"
+                                class="edit-form-control">
+
+                            <option value="">
+                                Select hierarchy
+                            </option>
+                            @if (ViewBag.Users != null)
+                            {
+                                foreach (var user in ViewBag.Users)
+                                {
+                                    <option value="@user.Username">
+                                        @user.Username
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="HierarchyUsername"
+                              class="edit-validation">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+
+                    <div class="edit-form-actions">
+
+                        <button type="submit"
+                                class="update-user-button">
+
+                            Update User
+                        </button>
+
+
+                        <a asp-controller="User"
+                           asp-action="EditUser"
+                           class="cancel-user-button">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

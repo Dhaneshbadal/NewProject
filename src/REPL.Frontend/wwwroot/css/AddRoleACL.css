@@ -1,0 +1,229 @@
+﻿/* ================================
+   Add Role ACL Page
+================================ */
+.role-acl-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 10px 0 30px;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* ================================
+   Main Container
+================================ */
+
+.role-acl-container {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(30, 55, 90, 0.07);
+}
+
+
+    /* ================================
+   Heading
+================================ */
+
+    .role-acl-container h2 {
+        margin: 0 0 28px;
+        color: #172b4d;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+
+    /* ================================
+   Alert Messages
+================================ */
+
+    .role-acl-container .alert {
+        margin-bottom: 20px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+
+/* ================================
+   Form Group
+================================ */
+
+.acl-form-group {
+    margin-bottom: 22px;
+}
+
+    .acl-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #344054;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+/* ================================
+   Inputs / Selects
+================================ */
+
+.acl-form-control {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    background: #ffffff;
+    border: 1px solid #d0d9e5;
+    border-radius: 8px;
+    color: #172b4d;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .acl-form-control:focus {
+        border-color: #0868d8;
+        box-shadow: 0 0 0 3px rgba(8, 104, 216, 0.10);
+        outline: none;
+    }
+
+
+    /* ================================
+   Placeholder
+================================ */
+
+    .acl-form-control::placeholder {
+        color: #98a2b3;
+    }
+
+
+/* ================================
+   Validation
+================================ */
+
+.acl-validation {
+    display: block;
+    margin-top: 6px;
+    color: #d92d20;
+    font-size: 13px;
+}
+
+
+/* ================================
+   Validation Summary
+================================ */
+
+.acl-validation-summary {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    background: #fff5f5;
+    border: 1px solid #ffd6d3;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+    .acl-validation-summary ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+
+/* ================================
+   Add ACL Button
+================================ */
+
+.add-acl-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 20px;
+    background: #0868d8;
+    color: #ffffff;
+    border: 1px solid #0868d8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .add-acl-btn:hover {
+        background: #0759bd;
+        border-color: #0759bd;
+        transform: translateY(-1px);
+    }
+
+
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+
+    .role-acl-page {
+        padding: 5px 0 25px;
+    }
+
+    .role-acl-container {
+        padding: 26px;
+        border-radius: 12px;
+    }
+
+        .role-acl-container h2 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+}
+
+
+/* ================================
+   Mobile
+================================ */
+
+@media (max-width: 576px) {
+
+    .role-acl-container {
+        padding: 22px 18px;
+        border-radius: 10px;
+    }
+
+        .role-acl-container h2 {
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+    .acl-form-group {
+        margin-bottom: 19px;
+    }
+
+    .acl-form-control {
+        min-height: 43px;
+        font-size: 13px;
+    }
+
+    .add-acl-btn {
+        min-height: 43px;
+    }
+}
+
+
+/* ================================
+   Small Mobile
+================================ */
+
+@media (max-width: 380px) {
+
+    .role-acl-container {
+        padding: 20px 15px;
+    }
+
+        .role-acl-container h2 {
+            font-size: 21px;
+        }
+
+    .acl-form-control {
+        font-size: 13px;
+    }
+}

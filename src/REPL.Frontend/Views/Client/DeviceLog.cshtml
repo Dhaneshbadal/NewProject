@@ -1,0 +1,23 @@
+@model FrontendMqttnet.ViewModels.DeviceLogPageViewModel
+
+@{
+    ViewData["Title"] = "Device Log";
+}
+
+<div class="container py-4">
+    <h2>Device Log</h2>
+    <p>Device: <strong>@Model.DeviceId</strong></p>
+    <p>Storage type: <strong>@Model.FileType</strong></p>
+    <a class="btn btn-primary"
+       href="@Model.DownloadUrl"
+       target="_blank"
+       rel="noopener noreferrer">
+        Open device log
+    </a>
+    <a asp-controller="Client"
+       asp-action="ClientDetails"
+       asp-route-id="@Model.DeviceId"
+       class="btn btn-outline-secondary">
+        Back to device
+    </a>
+</div>
